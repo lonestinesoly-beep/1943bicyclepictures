@@ -38,7 +38,7 @@ a{color:#f2c14e}a:hover{color:#ffe29a}
 .beam{animation:flicker 3s ease-in-out infinite}
 .portal{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.portal:hover{transform:translateY(-8px) rotate(-1deg)}
 .reel:hover .play{transform:scale(1.12);background:#f2c14e;color:#14120a}
-@media (max-width: 760px){.navlink{display:none !important}.chapter-ind{display:none !important}.rbeam{display:none}.snake-body{stroke-width:8px}.snake-dots{stroke-width:3px}.dawn-forest{height:130px !important;margin-top:70px !important}.site-header{padding:10px 16px !important}.brand-text{font-size:15px !important}.brand-text span{font-size:17px !important}.hero-inner{padding-top:110px !important;gap:28px !important}.stamp-wrap svg{max-width:230px !important}.site-header{flex-wrap:nowrap !important}.site-header nav{flex-wrap:nowrap !important}.cta{padding:10px 12px !important;font-size:11px !important;letter-spacing:0.08em !important;white-space:nowrap}.brand-logo{width:36px;height:36px}}
+@media (max-width: 760px){.navlink{display:none !important}.chapter-ind{display:none !important}.rbeam{display:none}.snake-body{stroke-width:8px}.snake-dots{stroke-width:3px}.dawn-forest{height:130px !important;margin-top:70px !important}.site-header{padding:10px 16px !important}.brand-text{font-size:15px !important}.brand-text span{font-size:17px !important}.hero-inner{padding-top:110px !important;gap:28px !important}.stamp-wrap svg{max-width:230px !important}.site-header{flex-wrap:nowrap !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background:rgba(14,15,9,0.96) !important}.grain-layer{display:none !important}.site-header nav{flex-wrap:nowrap !important}.cta{padding:10px 12px !important;font-size:11px !important;letter-spacing:0.08em !important;white-space:nowrap}.brand-logo{width:36px;height:36px}}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 </style>
 
@@ -49,7 +49,7 @@ a{color:#f2c14e}a:hover{color:#ffe29a}
 <div id="root" style="position: relative; font-family: Inter, system-ui, sans-serif; color: #efe6cc; background: #0e0f09; overflow: hidden">
 
   <!-- film grain + vignette -->
-  <svg style="position: fixed; inset: -10%; width: 120%; height: 120%; z-index: 40; pointer-events: none; opacity: 0.09; mix-blend-mode: overlay; animation: grain 0.9s steps(3) infinite" aria-hidden="true"><filter id="nz"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#nz)"></rect></svg>
+  <svg class="grain-layer" style="position: fixed; inset: -10%; width: 120%; height: 120%; z-index: 40; pointer-events: none; opacity: 0.09; mix-blend-mode: overlay; animation: grain 0.9s steps(3) infinite" aria-hidden="true"><filter id="nz"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#nz)"></rect></svg>
   <div style="position: fixed; inset: 0; z-index: 39; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, rgba(0,0,0,0) 55%, rgba(8,7,3,0.55) 100%)" aria-hidden="true"></div>
 
   <!-- fixed nav -->
@@ -843,10 +843,12 @@ class Component extends DCLogic {
   componentDidMount() {
     this.onScroll = () => this.track();
     this.onResize = () => { this.build(); this.track(); };
+    this.onWinResize = () => { const w = window.innerWidth; if (w === this.lastW) return; this.lastW = w; this.vh = 0; this.onResize(); };
+    this.lastW = window.innerWidth;
     window.addEventListener('scroll', this.onScroll, { passive: true });
-    window.addEventListener('resize', this.onResize);
+    window.addEventListener('resize', this.onWinResize);
     if (window.ResizeObserver && this.root) {
-      this.ro = new ResizeObserver(() => this.onResize());
+      this.ro = new ResizeObserver(() => { const r = this.root; if (!r) return; const k = r.clientWidth + 'x' + r.offsetHeight; if (k === this.roKey) return; this.roKey = k; this.onResize(); });
       this.ro.observe(this.root);
     }
     setTimeout(this.onResize, 60);
@@ -854,7 +856,7 @@ class Component extends DCLogic {
   }
   componentWillUnmount() {
     window.removeEventListener('scroll', this.onScroll);
-    window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('resize', this.onWinResize);
     if (this.ro) this.ro.disconnect();
     if (this.raf) cancelAnimationFrame(this.raf);
   }
@@ -974,7 +976,8 @@ class Component extends DCLogic {
     if (!this.board) return;
     const el = document.scrollingElement || document.documentElement;
     const sy = window.scrollY || el.scrollTop || 0;
-    const vh = window.innerHeight || 900;
+    if (!this.vh) this.vh = window.innerHeight || 900;
+    const vh = this.vh;
     const max = Math.max(1, el.scrollHeight - vh);
     this.prog = Math.min(1, Math.max(0, sy / max));
     const key = sy + vh * 0.55;
@@ -1014,7 +1017,7 @@ class Component extends DCLogic {
     this.raf = null;
     const c = this.cur, t = this.tgt;
     if (!c || !t) return;
-    const e = 0.2;
+    const e = this.board && this.board.W < 760 ? 0.38 : 0.2;
     let da = ((t.ang - c.ang + 540) % 360) - 180;
     c.x += (t.x - c.x) * e; c.y += (t.y - c.y) * e; c.ang += da * e; c.len += (t.len - c.len) * e;
     c.sx = t.sx; c.syc = t.syc;
