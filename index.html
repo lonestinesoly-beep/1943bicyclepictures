@@ -38,6 +38,7 @@ a{color:#f2c14e}a:hover{color:#ffe29a}
 .beam{animation:flicker 3s ease-in-out infinite}
 .portal{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.portal:hover{transform:translateY(-8px) rotate(-1deg)}
 .reel:hover .play{transform:scale(1.12);background:#f2c14e;color:#14120a}
+@media (max-width: 760px){.navlink{display:none !important}.chapter-ind{display:none !important}.rbeam{display:none}.snake-body{stroke-width:8px}.snake-dots{stroke-width:3px}.dawn-forest{height:130px !important;margin-top:70px !important}.site-header{padding:10px 16px !important}.brand-text{font-size:15px !important}.brand-text span{font-size:17px !important}.hero-inner{padding-top:110px !important;gap:28px !important}.stamp-wrap svg{max-width:230px !important}.site-header{flex-wrap:nowrap !important}.site-header nav{flex-wrap:nowrap !important}.cta{padding:10px 12px !important;font-size:11px !important;letter-spacing:0.08em !important;white-space:nowrap}.brand-logo{width:36px;height:36px}}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 </style>
 
@@ -52,9 +53,9 @@ a{color:#f2c14e}a:hover{color:#ffe29a}
   <div style="position: fixed; inset: 0; z-index: 39; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, rgba(0,0,0,0) 55%, rgba(8,7,3,0.55) 100%)" aria-hidden="true"></div>
 
   <!-- fixed nav -->
-  <header style="position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 16px clamp(20px, 4vw, 56px); background: rgba(14,15,9,0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(239,230,204,0.08); box-sizing: border-box">
+  <header class="site-header" style="position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 16px clamp(20px, 4vw, 56px); background: rgba(14,15,9,0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(239,230,204,0.08); box-sizing: border-box">
     <a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #efe6cc">
-      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+      <svg class="brand-logo" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
         <rect x="1" y="1" width="42" height="42" fill="#e9d9a6" stroke="#9c7d3c" stroke-width="1.5" stroke-dasharray="2 2.5"></rect>
         <rect x="5" y="5" width="34" height="34" fill="#1f2210"></rect>
         <circle cx="14" cy="28" r="7" fill="none" stroke="#c99254" stroke-width="2.2"></circle><circle cx="30" cy="28" r="7" fill="none" stroke="#c99254" stroke-width="2.2"></circle>
@@ -64,19 +65,19 @@ a{color:#f2c14e}a:hover{color:#ffe29a}
         <path d="M20 19 L23 12" stroke="#8a6a44" stroke-width="3" stroke-linecap="round"></path><circle cx="23.5" cy="10" r="2.4" fill="#efe6cc"></circle>
         <path d="M5 5 L18 5 L13 14 Z" fill="#f2c14e" opacity="0.35"></path>
       </svg>
-      <span style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 18px; letter-spacing: 0.08em">1943 <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 21px; letter-spacing: 0">Bicycle Pictures</span></span>
+      <span class="brand-text" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 18px; letter-spacing: 0.08em">1943 <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 21px; letter-spacing: 0">Bicycle Pictures</span></span>
     </a>
     <nav style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 13px; font-family: Oswald, sans-serif; letter-spacing: 0.12em; text-transform: uppercase">
-      <a href="#departure" style="color: #d8cfb0; text-decoration: none; padding: 13px 14px">Story</a>
-      <a href="#dimensions" style="color: #d8cfb0; text-decoration: none; padding: 13px 14px">Dimensions</a>
-      <a href="#ride" style="color: #d8cfb0; text-decoration: none; padding: 13px 14px">The Ride</a>
-      <a href="#reels" style="color: #d8cfb0; text-decoration: none; padding: 13px 14px">Reels</a>
-      <a href="#dawn" style="color: #14120a; background: #f2c14e; text-decoration: none; padding: 13px 18px; border-radius: 2px; font-weight: 600">Start a film</a>
+      <a href="#departure" class="navlink" style="color: #d8cfb0; text-decoration: none; padding: 13px 14px">Story</a>
+      <a href="#dimensions" class="navlink" style="color: #d8cfb0; text-decoration: none; padding: 13px 14px">Dimensions</a>
+      <a href="#ride" class="navlink" style="color: #d8cfb0; text-decoration: none; padding: 13px 14px">The Ride</a>
+      <a href="#reels" class="navlink" style="color: #d8cfb0; text-decoration: none; padding: 13px 14px">Reels</a>
+      <a href="#dawn" class="cta" style="color: #14120a; background: #f2c14e; text-decoration: none; padding: 13px 18px; border-radius: 2px; font-weight: 600">Start a film</a>
     </nav>
   </header>
 
   <!-- fixed chapter indicator -->
-  <div style="position: fixed; right: clamp(10px, 1.6vw, 24px); top: 50%; transform: translateY(-50%); z-index: 25; display: flex; flex-direction: column; align-items: center; gap: 12px" aria-hidden="true">
+  <div class="chapter-ind" style="position: fixed; right: clamp(10px, 1.6vw, 24px); top: 50%; transform: translateY(-50%); z-index: 25; display: flex; flex-direction: column; align-items: center; gap: 12px" aria-hidden="true">
     <div style="writing-mode: vertical-rl; font-family: Oswald, sans-serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #b9b08f" id="dyn-chapter">Start · Night</div>
     <div style="width: 2px; height: 140px; background: rgba(239,230,204,0.15); position: relative">
       <div id="dyn-progress" style="position: absolute; left: 0; top: 0; width: 2px; height: 0.0%; background: #f2c14e; box-shadow: 0 0 10px #f2c14e"></div>
@@ -89,8 +90,8 @@ a{color:#f2c14e}a:hover{color:#ffe29a}
       <linearGradient id="beamG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2c14e" stop-opacity="0.7"></stop><stop offset="1" stop-color="#f2c14e" stop-opacity="0"></stop></linearGradient>
     </defs>
     <path id="dyn-ladder" d="M0 0" fill="none" stroke="#8a7a4a" stroke-width="3" stroke-linecap="round" opacity="0.55"></path>
-    <path id="dyn-snake1" d="M0 0" fill="none" stroke="#3f4a1e" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"></path>
-    <path id="dyn-snake2" d="M0 0" fill="none" stroke="#9aa846" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" opacity="0.8"></path>
+    <path class="snake-body" id="dyn-snake1" d="M0 0" fill="none" stroke="#3f4a1e" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"></path>
+    <path class="snake-dots" id="dyn-snake2" d="M0 0" fill="none" stroke="#9aa846" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" opacity="0.8"></path>
     <path id="dyn-heads" d="M0 0" fill="#3f4a1e" stroke="#9aa846" stroke-width="2"></path>
     <path id="dyn-eyes" d="M0 0" fill="#f2c14e"></path>
     <path id="dyn-route1" d="M0 0" fill="none" stroke="#efe6cc" stroke-width="1.5" stroke-dasharray="4 8" opacity="0.35"></path>
@@ -100,7 +101,7 @@ a{color:#f2c14e}a:hover{color:#ffe29a}
     <!-- the rider -->
     <g id="dyn-rider" style="transform: translate(-400px,-400px); opacity: 1.000">
       <g transform="scale(0.6) translate(-110,-136)">
-        <g class="beam"><polygon points="140,15 560,-80 560,120" fill="url(#beamG)"></polygon></g>
+        <g class="beam rbeam"><polygon points="140,15 560,-80 560,120" fill="url(#beamG)"></polygon></g>
         <defs><linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7b46a"></stop><stop offset="0.5" stop-color="#b07a3c"></stop><stop offset="1" stop-color="#7a4e22"></stop></linearGradient></defs>
         <g class="wheel"><circle cx="50" cy="105" r="30" fill="#14120a" fill-opacity="0.5" stroke="url(#bronze)" stroke-width="4.5"></circle><path d="M50 75 V135 M20 105 H80 M29 84 L71 126 M71 84 L29 126" stroke="#c99254" stroke-width="1.4" opacity="0.8"></path><circle cx="50" cy="105" r="4" fill="#e7b46a"></circle></g>
         <g class="wheel"><circle cx="170" cy="105" r="30" fill="#14120a" fill-opacity="0.5" stroke="url(#bronze)" stroke-width="4.5"></circle><path d="M170 75 V135 M140 105 H200 M149 84 L191 126 M191 84 L149 126" stroke="#c99254" stroke-width="1.4" opacity="0.8"></path><circle cx="170" cy="105" r="4" fill="#e7b46a"></circle></g>
@@ -306,7 +307,7 @@ a{color:#f2c14e}a:hover{color:#ffe29a}
       <span style="position:absolute;z-index:2;top:72.2%;left:68.3%;width:5px;height:5px;border-radius:50%;background:#ffe08a;box-shadow:0 0 12px 3px rgba(242,193,78,0.65);animation:drift 9.38s ease-in-out 2.30s infinite, twinkle 4.69s ease-in-out infinite" aria-hidden="true"></span>
     
 
-    <div style="position: relative; z-index: 3; max-width: 1280px; margin: 0 auto; padding: 150px clamp(24px, 6vw, 96px) 120px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+    <div class="hero-inner" style="position: relative; z-index: 3; max-width: 1280px; margin: 0 auto; padding: 150px clamp(24px, 6vw, 96px) 120px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
       <div style="flex: 999 1 560px; min-width: 0">
         <p style="margin: 0 0 22px; font-family: Oswald, sans-serif; font-size: 13px; letter-spacing: 0.34em; text-transform: uppercase; color: #f2c14e">A video production house · Basel 16.IV.1943 → now</p>
         <h1 style="margin: 0; font-weight: 400">
@@ -360,7 +361,7 @@ a{color:#f2c14e}a:hover{color:#ffe29a}
       </div>
 
       <!-- the cinema stamp -->
-      <div style="flex: 1 1 260px; min-width: 0; display: flex; justify-content: center">
+      <div class="stamp-wrap" style="flex: 1 1 260px; min-width: 0; display: flex; justify-content: center">
         <svg viewBox="0 0 400 420" style="width: 100%; max-width: 310px; height: auto; animation: floaty 9s ease-in-out infinite; filter: drop-shadow(0 26px 34px rgba(0,0,0,0.55))" role="img" aria-label="Cinema stamp: 1943 Bicycle Pictures. A rider in a cap and tweed suit pedals a bicycle whose wheels are film reels marked 19 and 43, under a projector beam, with a film strip reading Pictures unspooling below.">
           <defs>
             <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfaa"></stop><stop offset="0.55" stop-color="#e2b04a"></stop><stop offset="1" stop-color="#c98a52"></stop></linearGradient>
@@ -810,7 +811,7 @@ a{color:#f2c14e}a:hover{color:#ffe29a}
         <a href="https://wa.me/919747484065" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 30px; border: 1.5px solid #14120a; color: #14120a; text-decoration: none; font-family: Oswald, sans-serif; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L5.3 16.2 A8 8 0 1 1 8 18.8 Z" fill="none" stroke="#14120a" stroke-width="1.8" stroke-linejoin="round"></path></svg>WhatsApp Vishnu</a>
       </div>
     </div>
-    <svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="position: relative; display: block; width: 100%; height: 300px; margin-top: 130px" aria-hidden="true">
+    <svg class="dawn-forest" viewBox="0 0 1440 400" preserveAspectRatio="none" style="position: relative; display: block; width: 100%; height: 300px; margin-top: 130px" aria-hidden="true">
       <path d="M0 400 L0 310 L-107.3 310 L-53.3 91.5 L0.7 310 L-45.4 310 L8.6 187.5 L62.6 310 L24.6 310 L78.6 108.9 L132.6 310 L95.6 310 L149.6 160.7 L203.6 310 L185.1 310 L239.1 159.3 L293.1 310 L251.8 310 L305.8 98.8 L359.8 310 L333.4 310 L387.4 137.7 L441.4 310 L386.6 310 L440.6 145.6 L494.6 310 L462.8 310 L516.8 129.9 L570.8 310 L529.4 310 L583.4 102.5 L637.4 310 L597.4 310 L651.4 106.3 L705.4 310 L667.1 310 L721.1 162.1 L775.1 310 L750.7 310 L804.7 135.1 L858.7 310 L827.1 310 L881.1 121.5 L935.1 310 L903.2 310 L957.2 155.4 L1011.2 310 L978.1 310 L1032.1 195.4 L1086.1 310 L1027.8 310 L1081.8 151.1 L1135.8 310 L1123.0 310 L1177.0 189.9 L1231.0 310 L1192.5 310 L1246.5 123.6 L1300.5 310 L1266.6 310 L1320.6 155.2 L1374.6 310 L1336.1 310 L1390.1 105.4 L1444.1 310 L1403.4 310 L1457.4 119.5 L1511.4 310 L1440 310 L1440 400 Z" fill="#b0702e"></path>
       <path d="M0 400 L0 370 L-140.1 370 L-63.0 135.3 L14.1 370 L-49.9 370 L27.2 98.1 L104.4 370 L58.6 370 L135.7 187.5 L212.8 370 L146.2 370 L223.3 194.1 L300.4 370 L240.8 370 L318.0 198.8 L395.1 370 L346.1 370 L423.3 75.4 L500.4 370 L459.5 370 L536.6 165.4 L613.8 370 L576.9 370 L654.0 87.7 L731.2 370 L683.6 370 L760.7 160.3 L837.9 370 L772.5 370 L849.6 156.0 L926.7 370 L848.6 370 L925.7 191.4 L1002.9 370 L961.2 370 L1038.4 228.9 L1115.5 370 L1057.6 370 L1134.7 112.5 L1211.9 370 L1193.0 370 L1270.2 136.5 L1347.3 370 L1275.1 370 L1352.2 227.9 L1429.4 370 L1369.8 370 L1446.9 141.6 L1524.1 370 L1440 370 L1440 400 Z" fill="#5a3a16"></path>
     </svg>
@@ -874,7 +875,7 @@ class Component extends DCLogic {
     const allRows = rowObjs.concat(tileRows).sort((a, b) => a.y - b.y);
     const rows = allRows.map((q) => q.y);
     if (!rows.length || W < 50) return;
-    const m = W < 760 ? 16 : Math.max(34, W * 0.03);
+    const m = W < 760 ? 9 : Math.max(34, W * 0.03);
     const xL = m, xR = W - m;
     const rad = Math.min(64, (xR - xL) / 8);
     const startY = Math.min(rows[0] - 260, 820);
@@ -944,8 +945,9 @@ class Component extends DCLogic {
     let ladderD = '';
     drops.forEach(([x, y0, y1]) => {
       if (y1 - y0 < 60) return;
-      ladderD += ' M' + f1(x - 14) + ' ' + f1(y0) + ' V' + f1(y1) + ' M' + f1(x + 14) + ' ' + f1(y0) + ' V' + f1(y1);
-      for (let yy = y0 + 18; yy < y1 - 6; yy += 30) ladderD += ' M' + f1(x - 14) + ' ' + f1(yy) + ' H' + f1(x + 14);
+      const lw = W < 760 ? 6 : 14;
+      ladderD += ' M' + f1(x - lw) + ' ' + f1(y0) + ' V' + f1(y1) + ' M' + f1(x + lw) + ' ' + f1(y0) + ' V' + f1(y1);
+      for (let yy = y0 + 18; yy < y1 - 6; yy += (W < 760 ? 22 : 30)) ladderD += ' M' + f1(x - lw) + ' ' + f1(yy) + ' H' + f1(x + lw);
     });
     let headsD = '', eyesD = '';
     runs.forEach((run) => {
@@ -1178,16 +1180,17 @@ class Component extends DCLogic {
     const b = this.board, cur = this.cur;
     const e = cur ? (cur.e || 0) : 0;
     const clamp01 = (v) => Math.min(1, Math.max(0, v));
-    const shrink = 1 - 0.55 * clamp01(e / 0.5);
+    const shrink = (1 - 0.55 * clamp01(e / 0.5)) * (b && b.W < 760 ? 0.6 : 1);
     const riderT = cur ? 'translate(' + cur.x.toFixed(1) + 'px,' + (cur.y - 30 * clamp01(e / 0.4)).toFixed(1) + 'px) rotate(' + (cur.ang * (1 - clamp01(e / 0.4))).toFixed(1) + 'deg) scale(' + (cur.sx * shrink).toFixed(3) + ',' + (cur.syc * shrink).toFixed(3) + ')' : 'translate(-400px,-400px)';
     const riderO = (1 - clamp01((e - 0.15) / 0.3)).toFixed(3);
     let paperT = 'translate(-400px,-400px)', paperO = '0';
     if (cur && b) {
       const inward = cur.x < b.W / 2 ? 1 : -1;
       const pe = clamp01((e - 0.2) / 0.8);
-      const px = cur.x + inward * (40 + 220 * pe) + Math.sin(pe * Math.PI * 3) * 26;
+      const mobile = b.W < 760;
+      const px = cur.x + inward * (mobile ? (14 + 24 * pe) : (40 + 220 * pe)) + Math.sin(pe * Math.PI * 3) * (mobile ? 8 : 26);
       const py = cur.y - 30 + 260 * pe;
-      paperT = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) rotate(' + (inward * (-18 + 30 * pe)).toFixed(1) + 'deg) scale(' + (0.35 + 0.85 * clamp01((e - 0.15) / 0.4)).toFixed(3) + ')';
+      paperT = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) rotate(' + (inward * (-18 + 30 * pe)).toFixed(1) + 'deg) scale(' + ((0.35 + 0.85 * clamp01((e - 0.15) / 0.4)) * (mobile ? 0.55 : 1)).toFixed(3) + ')';
       paperO = clamp01((e - 0.18) / 0.25).toFixed(3);
     }
     return {
